@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit a phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mat Man Saloon, Prestige Hostel: haircuts for men and children with 15 years of experience.">
+  <title>Children Haircut | Mat Man Saloon</title>
+  <!-- ONE stylesheet shared by every page (all colours and layout are in css/style.css) -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- ONE script shared by every page (WhatsApp number, hours, Open/Closed badge, contact form) -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<!-- TOP BAR: logo, menu to all 5 pages, and the Book button. Same on every page -->
+<header>
+  <div class="bar">
+    <!-- CHANGE LOGO: save your picture in the images folder and change the file name in src -->
+    <a class="brand" href="index.html"><img src="logo.png" alt="Mat Man Saloon logo: scissors"><span>Mat Man Saloon</span></a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="men.html">Men Haircut</a></li><li><a href="children.html" aria-current="page">Children Haircut</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <a class="btn" href="contact.html">Book</a>
+  </div>
+</header>
+
+<main>
+<!-- PAGE TITLE BANNER (its background picture is set at the top of css/style.css) -->
+<section class="page-hero kids">
+  <div class="wrap">
+    <h1>Children Haircut</h1>
+    <p class="sub">Gentle, patient haircuts for children. Tap one to book it.</p>
+    <p class="status" data-status></p>
+  </div>
+</section>
+<div class="pole"></div>
+
+<!-- HAIRCUT LIST: each <li> is one row. To change a row, edit its picture file name, name, price or time.
+     To add a row, copy a whole <li> ... </li> block. To remove a row, delete its block. -->
+<section>
+  <div class="wrap">
+    <ul class="menu">
+      <li>
+        <a href="contact.html">
+          <img src="image 2/11.png" alt="Kids Low Cut haircut example">
+          <div class="info">
+            <div class="nameline"><h3>Kids Low Cut</h3><span class="dots"></span><span class="price">UGX 5,000</span></div>
+            <span class="time">About 15 minutes</span>
+            <span class="tap">Tap to book this haircut &rarr;</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html">
+          <img src="image 2/1.png" alt="Kids Fade haircut example">
+          <div class="info">
+            <div class="nameline"><h3>Kids Fade</h3><span class="dots"></span><span class="price">UGX 8,000</span></div>
+            <span class="time">About 25 minutes</span>
+            <span class="tap">Tap to book this haircut &rarr;</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html">
+          <img src="image 2/2.png" alt="Kids Shape-up haircut example">
+          <div class="info">
+            <div class="nameline"><h3>Kids Shape-up</h3><span class="dots"></span><span class="price">UGX 6,000</span></div>
+            <span class="time">About 20 minutes</span>
+            <span class="tap">Tap to book this haircut &rarr;</span>
+           </div>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html">
+          <img src="image 2/3.png" alt="Kids Clean Shave haircut example">
+          <div class="info">
+            <div class="nameline"><h3>Kids Clean Shave</h3><span class="dots"></span><span class="price">UGX 6,000</span></div>
+            <span class="time">About 15 minutes</span>
+            <span class="tap">Tap to book this haircut &rarr;</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html">
+          <img src="image 2/4.png" alt="Kids Design Cut haircut example">
+          <div class="info">
+            <div class="nameline"><h3>Kids Design Cut</h3><span class="dots"></span><span class="price">UGX 10,000</span></div>
+            <span class="time">About 30 minutes</span>
+            <span class="tap">Tap to book this haircut &rarr;</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html">
+          <img src="image 2/5.png" alt="Kids Afro Trim haircut example">
+          <div class="info">
+            <div class="nameline"><h3>Kids Afro Trim</h3><span class="dots"></span><span class="price">UGX 6,000</span></div>
+            <span class="time">About 20 minutes</span>
+            <span class="tap">Tap to book this haircut &rarr;</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER: same on every page -->
+<footer>
+  <div class="pole"></div>
+  <div class="wrap fgrid">
+    <div><h3>Mat Man Saloon</h3><p>&copy; 2026 Mat Man Saloon</p></div>
+    <div><h3>Location</h3><p>Prestige Hostel</p></div>
+    <!-- data-whatsapp and data-phone are filled from the settings in js/script.js -->
+    <div><h3>WhatsApp</h3><p><a data-whatsapp href="https://wa.me/256708434666" data-phone>+256 708 434666</a></p></div>
+    <div><h3>Open days</h3><p data-hours>Every day: 8:30 am to 11:30 pm</p></div>
+  </div>
+  <p class="credit">Website by PK Tech, Kato Peter. Reg. No. 2026-B291-22878</p>
+</footer>
+</body>
+</html>
