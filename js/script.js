@@ -1,41 +1,62 @@
-// Mat Man Saloon - simple script used by every page.
-// youtube knownlege.
-// Job: checks the form, then opens WhatsApp with the customer's message written.
+// Mat Man Saloon WhatsApp contact form
 
 var WHATSAPP = "256708434666";
 
 function setupContactForm() {
+
   var f = document.getElementById("contactForm");
-  if (f === null) {                                      // this page has no form
+
+  if (f === null) {
     return;
   }
-  var msg = document.getElementById("formMsg");          // place to show errors or success
 
-  f.onsubmit = function (e) {                            // runs when "Send" is pressed
-    e.preventDefault();                                  // stop the page from reloading
+  var msg = document.getElementById("formMsg");
+
+  f.onsubmit = function (e) {
+
+    e.preventDefault();
+
+    var name = document.getElementById("cname").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var note = document.getElementById("note").value.trim();
+
     var problems = "";
-    if (f.cname.value.trim().length < 2) {
-      problems += "Please type your name.<br>";
+
+    if (name.length < 2) {
+      problems += "Please type your name.\n";
     }
-    if (f.phone.value.trim().length < 9) {
-      problems += "Please type your WhatsApp number.<br>";
+
+    if (phone.length < 9) {
+      problems += "Please enter a valid WhatsApp number.\n";
     }
-    if (f.note.value.trim().length < 5) {
-      problems += "Please write your message (date, time and type of hair).<br>";
+
+    if (note.length < 5) {
+      problems += "Please write your appointment details.\n";
     }
-    if (problems !== "") {                               // something is missing: show it and stop
+
+    if (problems !== "") {
       msg.className = "bad";
-      msg.innerHTML = problems;
+      msg.textContent = problems;
       return;
     }
-    // everything is correct: write the WhatsApp message and open WhatsApp
-    var text = "Hello Mat Man Saloon, my name is " + f.cname.value.trim() + ". ";
-    text += "My WhatsApp: " + f.phone.value.trim() + ". ";
-    text += "Message: " + f.note.value.trim();
-    var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+
+    // Prepare WhatsApp message
+
+    var text = "Hello Mat Man Saloon!\n\n";
+    text += "Customer name: " + name + "\n";
+    text += "Customer WhatsApp: " + phone + "\n";
+    text += "Appointment details: " + note;
+
+    var link = "https://wa.me/" + WHATSAPP +
+               "?text=" + encodeURIComponent(text);
+
     msg.className = "good";
-    msg.innerHTML = 'WhatsApp is opening with your message. If it does not open, <a href="' + link + '" target="_blank" rel="noopener">tap here to send it</a>.';
-    window.open(link, "_blank");
+    msg.textContent = "Opening WhatsApp...";
+
+    // Open WhatsApp
+    window.location.href = link;
+
   };
 }
+
 document.addEventListener("DOMContentLoaded", setupContactForm);
