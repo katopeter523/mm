@@ -8,64 +8,88 @@
   <title>About | Mat Man Saloon</title>
   <!-- ONE stylesheet shared by every page (all colours and layout are in css/style.css) -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- ONE script shared by every page (WhatsApp number, hours, Open/Closed badge, contact form) -->
-  <script src="js/script.js" defer></script>
 </head>
 <body>
+
 <!-- TOP BAR: logo, menu to all 5 pages, and the Book button. Same on every page -->
 <header>
   <div class="bar">
-    <!-- LOGO-->
+    <!-- LOGO: change the file name in src to use another picture -->
     <a class="brand" href="index.html"><img src="logo.png" alt="Mat Man Saloon logo: scissors"><span>Mat Man Saloon</span></a>
-    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="men.html">Men Haircut</a></li><li><a href="children.html">Children Haircut</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men Haircut</a></li>
+        <li><a href="children.html">Children Haircut</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
     <a class="btn" href="contact.html">Book</a>
   </div>
 </header>
 
 <main>
-<!-- PAGE TITLE BANNER -->
-<section class="page-hero about">
-  <div class="wrap"><h1>About Mat Man Saloon</h1><p class="sub">Not Just a Haircut, It&rsquo;s Your Identity.</p></div>
-</section>
-<div class="pole"></div>
 
-<!-- LOCATION and EXPERIENCE: two panels side by side (flexbox, class "two") -->
-<section>
-  <div class="wrap">
-    <div class="two">
-  
-      <article class="panel">
-        <h2>Our experience</h2>
-        <p>We have cut hair for 15 years. Men, boys and little ones all leave looking sharp and feeling confident, because a haircut is part of your identity.</p>
-        <p class="status" data-status></p>
-        <p data-hours>Every day: 8:30 am to 11:30 pm</p>
-      </article>
+  <!-- PAGE TITLE BANNER -->
+  <section class="page-hero about">
+    <div class="wrap">
+      <h1>About Mat Man Saloon</h1>
+      <p class="sub">Not Just a Haircut, It&rsquo;s Your Identity.</p>
     </div>
-  </div>
-</section>
+  </section>
+  <div class="pole"></div>
 
-<!-- OUR SERVICES: boxes drawn by js/script.js -->
-<section>
-  <div class="wrap">
-    <h2>Our services</h2>
-    <p class="sub">What you get when you visit us.</p>
-    <div class="flex" id="perks"></div><br>
-    <a class="btn" href="contact.html">Book</a>
-  </div>
-</section>
+  <!-- LOCATION and EXPERIENCE: two panels side by side (flexbox, class "two") -->
+  <section>
+    <div class="wrap">
+      <div class="two">
+
+        <article class="panel">
+          <h2>Where to find us</h2>
+          <p>Mat Man Saloon is on Salaama Road, opposite Prestige Hostel.</p>
+    
+        <article class="panel">
+          <h2>Our experience</h2>
+          <p>We have cut hair for 15 years. Men, boys and little ones all leave looking sharp and feeling confident, because a haircut is part of your identity.</p>
+          <p>Open every day: 8:30 am to 11:30 pm</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR SERVICES: to change a box, edit its title <h3> or text <p>.
+       To add a box, copy a whole <article> ... </article>. To remove a box, delete it. -->
+  <section>
+    <div class="wrap">
+      <h2>Our services</h2>
+      <p class="sub">What you get when you visit us.</p>
+      <div class="flex">
+        <article class="box"><h3>Free parking</h3><p>Park your car safely right at the saloon.</p></article>
+        <article class="box"><h3>Free drinks</h3><p>Relax with a free drink while you wait.</p></article>
+        <article class="box"><h3>15 years of experience</h3><p>Skilled barbers who have cut hair for 15 years.</p></article>
+        <article class="box"><h3>Clean tools</h3><p>Tools are cleaned for every customer.</p></article>
+        <article class="box"><h3>Kid-friendly</h3><p>Patient barbers for children.</p></article>
+      </div>
+      <br>
+      <a class="btn" href="contact.html">Book</a>
+    </div>
+  </section>
+
 </main>
 
-<!-- FOOTER -->
+<!-- FOOTER: same on every page -->
 <footer>
   <div class="pole"></div>
   <div class="wrap fgrid">
     <div><h3>Mat Man Saloon</h3><p>&copy; 2026 Mat Man Saloon</p></div>
     <div><h3>Location</h3><p>Prestige Hostel</p></div>
-    <!-- data-whatsapp and data-phone are filled from the settings in js/script.js -->
-    <div><h3>WhatsApp</h3><p><a data-whatsapp href="https://wa.me/256708434666" data-phone>+256 708 434666</a></p></div>
-    <div><h3>Open days</h3><p data-hours>Every day: 8:30 am to 11:30 pm</p></div>
+    <div><h3>WhatsApp</h3><p><a href="https://wa.me/256708434666">+256 708 434666</a></p></div>
+    <div><h3>Open days</h3><p>Every day: 8:30 am to 11:30 pm</p></div>
   </div>
   <p class="credit">Website by PK Tech, Kato Peter. Reg. No. 2026-B291-22878</p>
 </footer>
+
 </body>
 </html>

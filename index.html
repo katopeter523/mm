@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8">
   <!-- Makes the page fit a phone screen -->
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mat Man Saloon, Prestige Hostel: haircuts for men and children with 15 years of experience.">
   <title>Home | M
     at Man Saloon</title>
+
   <!-- ONE stylesheet shared by every page (all colours and layout are in css/style.css) -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- ONE script shared by every page (WhatsApp number, hours, Open/Closed badge, contact form) -->
-  <script src="js/script.js" defer></script>
+
 </head>
 <body>
-<!-- TOP BAR: logo, menu to all 5 pages, and the Book button. Same on every page -->
+<!-- TOP BAR: logo, menu to all 5 pages, and the Book button -->
+
 <header>
   <div class="bar">
-    <!-- CHANGE LOGO: save your picture in the images folder and change the file name in src -->
+    <!--  LOGO -->
+
     <a class="brand" href="index.html"><img src="logo.png" alt="Mat Man Saloon logo: scissors"><span>Mat Man Saloon</span></a>
     <nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="men.html">Men Haircut</a></li><li><a href="children.html">Children Haircut</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     <a class="btn" href="contact.html">Book</a>
@@ -76,11 +79,17 @@
   </div>
 </section>
 
-<!-- OUR SERVICES: the boxes are drawn by js/script.js from the PERKS list -->
 <section>
   <div class="wrap">
     <h2>Our services</h2>
     <p class="sub">Why customers choose Mat Man Saloon.</p>
+    <div class="flex">
+        <article class="box"><h3>Free parking</h3><p>Park your car safely right at the saloon.</p></article>
+        <article class="box"><h3>Free drinks</h3><p>Relax with a free drink while you wait.</p></article>
+        <article class="box"><h3>15 years of experience</h3><p>Skilled barbers who have cut hair for 15 years.</p></article>
+        <article class="box"><h3>Clean tools</h3><p>Tools are cleaned for every customer.</p></article>
+        <article class="box"><h3>Kid-friendly</h3><p>Patient barbers for children.</p></article>
+      </div>
     <div class="flex" id="perks"></div>
   </div>
 </section>
@@ -90,7 +99,7 @@
 <footer>
   <div class="pole"></div>
   <div class="wrap fgrid">
-    <div><h3>Mat Man Saloon</h3><p>&copy; 2026 Mat Man Saloon</p></div>
+    <div><h3>Mat Man Saloon</h3><p> 2026 Mat Man Saloon</p></div>
     <div><h3>Location</h3><p>Prestige Hostel</p></div>
     <!-- data-whatsapp and data-phone are filled from the settings in js/script.js -->
     <div><h3>WhatsApp</h3><p><a data-whatsapp href="https://wa.me/256708434666" data-phone>+256 708 434666</a></p></div>

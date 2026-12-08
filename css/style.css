@@ -1,128 +1,154 @@
-/* Mat Man Saloon - one stylesheet shared by every page. Starter written with help from Claude (AI); edited by me. */
-/* ===== CHANGE BACKGROUND PICTURES HERE: put your picture in the images folder, then change the file name ===== */
-:root{
-  --hero-img:url("../images/hero.svg");      /* home page background */
-  --men-img:url("../images/page-bg.svg");    /* men haircut page */
-  --kids-img:url("../images/page-bg.svg");   /* children haircut page */
-  --about-img:url("../images/page-bg.svg");  /* about page */
-  --contact-img:url("../images/page-bg.svg");/* contact page */
-  /* theme colours */
-  --bg:#141414;--card:#1f1f1f;--text:#f3ede2;--muted:#b9b09f;--gold:#d4a63a;--red:#c8102e;--blue:#1d4e9e;--line:#3a3a3a}
-/* Reset: remove default spacing so every page starts the same */
-*{box-sizing:border-box;margin:0;padding:0}
-/* Whole page: dark background, light text, easy-to-read font */
-body{background:var(--bg);color:var(--text);font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.6}
-/* All headings: bold barber-style capital letters */
-h1,h2,h3{font-family:Impact,"Arial Narrow",sans-serif;font-weight:normal;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
-/* Links are gold */
-a{color:var(--gold)}
-/* Gold outline shows which button or link is selected with the keyboard */
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-/* .wrap keeps content in the middle and not too wide on computers */
-.wrap{max-width:1050px;margin:0 auto;padding:0 18px}
-/* signature visual: moving barber pole stripe */
-/* Barber pole stripe: red, white and blue diagonal lines that move (signature visual) */
-.pole{height:14px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px);background-size:79.2px 100%;animation:spin 2s linear infinite}
-@keyframes spin{to{background-position:79.2px 0}}
-/* Top bar stays at the top while scrolling */
-header{background:#0c0c0c;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-/* flexbox puts logo, menu and Book button in one row and wraps on phones */
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;max-width:1050px;margin:0 auto;padding:8px 18px}
-/* Logo and shop name link */
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:Impact,sans-serif;font-size:1.3rem;letter-spacing:.05em;text-transform:uppercase}
-.brand img{width:44px;height:44px;border-radius:50%}
-/* Menu links in a row (flexbox) */
-nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none}
-/* Each menu link is a rounded block */
-nav a{display:block;padding:6px 12px;border-radius:6px;color:var(--text);text-decoration:none}
-nav a:hover{color:var(--gold)}
-/* The page you are on is highlighted in gold */
-nav a[aria-current]{background:var(--gold);color:#111}
-/* Buttons: red, rounded, with a hover lift */
-.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 26px;font:inherit;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:4px solid #7d0a1c;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-/* Other button colours */
-.btn.gold{background:var(--gold);color:#111;border-color:#8a6a14}
-.btn.ghost{background:transparent;border:2px solid var(--gold);color:var(--gold)}
-/* Home page top section: dark picture background from --hero-img */
-.hero{background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.9)),var(--hero-img) center/cover;padding:48px 0 40px}
-/* Text on the left and the hours box on the right; stacks on phones */
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:30px}
-.hero-text{flex:1 1 320px}
-/* Round logo */
-.hero .logo{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);margin-bottom:14px}
-.hero h1{font-size:clamp(2.6rem,9vw,5rem);color:#fff}
-/* Gold label: 15 years of experience */
-.years{display:inline-block;background:var(--gold);color:#111;padding:2px 14px;font-family:Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:10px 0}
-/* Motto in gold italic */
-.motto{font-family:Georgia,serif;font-style:italic;font-size:1.3rem;margin:8px 0 18px;color:var(--gold)}
-/* Opening hours box */
-.hours{flex:1 1 280px;max-width:380px;background:rgba(0,0,0,.7);border:2px solid var(--gold);border-radius:16px;padding:22px}
-.hours h2{color:var(--gold);margin-bottom:8px;font-size:1.5rem}
-/* Open now (green) and Closed now (red) badge */
-.status{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:bold;margin:6px 0}
-.status.open{background:#1e7a3c;color:#fff}.status.closed{background:#7d0a1c;color:#fff}
+/* Mat Man Saloon - ONE simple stylesheet shared by every page. */
+/*  some styles from youtube videos. */
+
+/* ===== 1. COLOURS AND PICTURES: change these first ===== */
+:root {
+  --bg: #111111;      /* page background */
+  --card: #141313;    /* boxes and rows */
+  --text: #f3ede2;    /* normal text */
+  --muted: #9385c7;   /* small, soft text */
+  --main: #4d93a0;    /* main colour: headings, links, highlights */
+  --second: #310775;  /* second colour: buttons */
+  --blue: #1d4e9e;    /* used in the barber pole stripe */
+  --line: #3a3a3a;    /* thin borders */
+  --hero-img: url("../images/hero.svg");     /* picture behind the top of the Home page */
+  --page-img: url("../images/page-bg.svg");  /* picture behind the top of the other pages */
+}
+
+/* ===== 2. WHOLE PAGE ===== */
+/* Remove the browser's default spacing so every page starts the same */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Dark background, light text, easy-to-read font */
+body { background: var(--bg); color: var(--text); font-family: Arial, sans-serif; line-height: 1.6; }
+
+/* Headings: bold capital letters */
+h1, h2, h3 { font-family: Impact, sans-serif; font-weight: normal; text-transform: uppercase; line-height: 1.2; }
+h2 { color: var(--main); font-size: 2rem; margin-bottom: 8px; }
+
+a { color: var(--main); }
+
+/* .wrap keeps the content in the middle and not too wide on a computer */
+.wrap { max-width: 1050px; margin: 0 auto; padding: 0 18px; }
+
 /* Space above and below each section */
-section{padding:42px 0}
-h2{font-size:2rem;color:var(--gold);margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:22px;max-width:60ch}
-/* Generic flexbox row that wraps: boxes sit side by side on computers, stack on phones */
-.flex{display:flex;flex-wrap:wrap;gap:20px}
-/* Big picture cards (Men and Children on Home page) */
-.big{flex:1 1 300px;position:relative;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;border:2px solid var(--line);transition:transform .2s,border-color .2s}
-.big:hover{transform:translateY(-5px);border-color:var(--gold)}
-.big img{display:block;width:100%;height:240px;object-fit:cover}
-.big span{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,#000);font-family:Impact,sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:.05em}
-.big small{display:block;font-family:"Trebuchet MS",sans-serif;font-size:.9rem;color:var(--gold);text-transform:none;letter-spacing:0}
-/* How to book: numbered steps with a counter */
-.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
-.steps li{counter-increment:s;background:var(--card);border-left:6px solid var(--red);border-radius:10px;padding:14px 18px 14px 70px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:16px;top:8px;font-family:Impact,sans-serif;font-size:2.2rem;color:var(--gold)}
-/* Small boxes used in Our services */
-.box{flex:1 1 230px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:20px}
-.box h3{color:var(--gold);font-size:1.2rem;margin-bottom:6px}
-/* haircut price menu */
-/* Title banner at the top of Men, Children, About and Contact pages */
-.page-hero{padding:46px 0 34px;border-bottom:4px solid var(--gold)}
-.page-hero h1{font-size:clamp(2.2rem,7vw,3.6rem)}
-/* Each page banner uses its own background picture variable from the top of this file */
-.page-hero.men{background:linear-gradient(rgba(20,20,20,.6),rgba(20,20,20,.92)),var(--men-img) center/cover}
-.page-hero.kids{background:linear-gradient(rgba(20,20,20,.6),rgba(20,20,20,.92)),var(--kids-img) center/cover}
-.page-hero.about{background:linear-gradient(rgba(20,20,20,.6),rgba(20,20,20,.92)),var(--about-img) center/cover}
-.page-hero.contact{background:linear-gradient(rgba(20,20,20,.6),rgba(20,20,20,.92)),var(--contact-img) center/cover}
-/* Haircut list: one row per haircut */
-.menu{list-style:none;display:grid;gap:14px}
-/* One haircut row: picture, name, price, time */
-.menu a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
-.menu a:hover{transform:translateX(6px);border-color:var(--gold)}
-.menu img{width:88px;height:88px;border-radius:12px;object-fit:cover;flex:none}
-.menu .info{flex:1;min-width:0}
-/* Name, dotted line and price on the same line */
-.nameline{display:flex;align-items:baseline;gap:6px}
-.nameline h3{font-size:1.25rem}
-/* The dotted line between name and price */
-.dots{flex:1;border-bottom:2px dotted var(--muted);transform:translateY(-4px)}
-.price{color:var(--gold);font-family:Impact,sans-serif;font-size:1.3rem;white-space:nowrap}
-.time{display:inline-block;background:#2c2c2c;border-radius:12px;padding:0 10px;font-size:.85rem;margin-top:4px}
-.tap{display:block;color:var(--red);font-size:.85rem;font-weight:bold;margin-top:2px}
-/* contact */
-/* Contact page: form on the left, Find us on the right (flexbox) */
-.two{display:flex;flex-wrap:wrap;gap:24px}.two>*{flex:1 1 320px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-/* Form labels and input boxes */
-label{display:block;font-weight:bold;margin-top:12px}
-input,select,textarea{width:100%;padding:11px;border:2px solid #555;border-radius:8px;font:inherit;background:#f3ede2;color:#111;margin-top:4px}
-/* Message shown after sending: red for errors, green for success */
-#formMsg{margin-top:14px;padding:12px;border-radius:8px;font-weight:bold}
-#formMsg.bad{background:#7d0a1c}#formMsg.good{background:#1e7a3c}
-#formMsg:empty{display:none}
-.find p{margin:8px 0}
-/* Footer at the bottom of every page */
-footer{background:#0c0c0c;margin-top:30px}
-.fgrid{display:flex;flex-wrap:wrap;gap:24px;padding:28px 18px}
-.fgrid>div{flex:1 1 200px}
-footer h3{color:var(--gold);font-size:1.1rem;margin-bottom:4px}
+section { padding: 40px 0; }
+
+/* Small text under a heading */
+.sub { color: var(--muted); margin-bottom: 20px; }
+
+/* Barber pole stripe: red, white and blue lines (our signature visual) */
+.pole { height: 14px; background: repeating-linear-gradient(-45deg, #c8102e 0 14px, #ffffff 14px 28px, var(--blue) 28px 42px, #ffffff 42px 56px); }
+
+/* A row that wraps: boxes sit side by side on a computer and stack on a phone (flexbox) */
+.flex { display: flex; flex-wrap: wrap; gap: 20px; }
+
+/* ===== 3. TOP BAR AND MENU (same on every page) ===== */
+header { background: #0c0c0c; border-bottom: 1px solid var(--line); }
+
+/* Flexbox puts the logo, menu and Book button in one row; it wraps on a phone */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; max-width: 1050px; margin: 0 auto; padding: 10px 18px; }
+
+/* Logo and shop name */
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: Impact, sans-serif; font-size: 1.3rem; text-transform: uppercase; }
+.brand img { width: 44px; height: 44px; border-radius: 50%; }
+
+/* Menu links in a row */
+nav ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+nav a { display: block; padding: 6px 12px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--main); }
+
+/* The page you are on is highlighted */
+nav a[aria-current] { background: var(--main); color: #111111; }
+
+/* ===== 4. BUTTONS ===== */
+.btn { display: inline-block; background: var(--second); color: #ffffff; border-radius: 8px; padding: 12px 24px; font-size: 1rem; font-weight: bold; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer; }
+.btn:hover { background: var(--blue); }
+
+/* Second button style (used for "Open in Google Maps" and "Chat on WhatsApp") */
+.btn.gold { background: var(--main); color: #111111; }
+
+/* ===== 5. HOME PAGE TOP SECTION ===== */
+.hero { background: var(--hero-img) center / cover; padding: 40px 0; }
+
+/* Text on the left and the hours box on the right; they stack on a phone */
+.hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; }
+.hero-text { flex: 1 1 300px; }
+
+.hero .logo { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--main); margin-bottom: 12px; }
+.hero h1 { font-size: 3rem; line-height: 1.1; }
+
+/* Label: 15 years of experience */
+.years { display: inline-block; background: var(--main); color: #111111; padding: 2px 14px; margin: 10px 0; font-family: Impact, sans-serif; text-transform: uppercase; }
+
+/* The motto */
+.motto { color: var(--main); font-family: Georgia, serif; font-style: italic; font-size: 1.3rem; margin: 8px 0 16px; }
+
+/* Opening hours box */
+.hours { flex: 1 1 260px; max-width: 380px; background: #000000; border: 2px solid var(--main); border-radius: 12px; padding: 20px; }
+.hours h2 { font-size: 1.5rem; }
+
+/* "Open now" (green) and "Closed now" (red) badge. The words are written by js/script.js */
+.status { display: inline-block; padding: 4px 14px; border-radius: 20px; font-weight: bold; margin: 6px 0; }
+.status.open { background: #1e7a3c; color: #ffffff; }
+.status.closed { background: #7d0a1c; color: #ffffff; }
+
+/* ===== 6. BIG PICTURE CARDS (Men and Children on the Home page) ===== */
+.big { flex: 1 1 300px; position: relative; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; color: #ffffff; }
+.big:hover { border-color: var(--main); }
+.big img { display: block; width: 100%; height: 220px; object-fit: cover; }
+
+/* The name sits on the bottom of the picture */
+.big span { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; background: linear-gradient(transparent, #000000); font-family: Impact, sans-serif; font-size: 1.6rem; text-transform: uppercase; }
+.big small { display: block; color: var(--main); font-family: Arial, sans-serif; font-size: .9rem; text-transform: none; }
+
+/* ===== 7. HOW TO BOOK (numbered list) ===== */
+.steps li { list-style: decimal inside; background: var(--card); bordesolid var(--line); border-top: 4px solid var(--main); border-radius: 8px; padding: 18px; }
+.box h3 { color: var(--main); font-size: 1.2rem; margin-bottom: 6px; }
+
+/* ===== 9. TITLE BANNER at the top of Men, Children, About and Contact ===== */
+.page-hero { background: var(--page-img) center / cover; padding: 40px 0 30px; border-bottom: 4px solid var(--main); }
+.page-hero h1 { font-size: 2.8rem; line-height: 1.1; }
+
+/* ===== 10. HAIRCUT LIST (Men and Children pages) ===== */
+.menu { list-style: none; }
+
+/* One haircut row: picture on the left, details on the right (flexbox) */
+.menu a { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 14px; color: var(--text); text-decoration: none; }
+.menu a:hover { border-color: var(--main); }
+.menu img { width:; height: 88px; border-radius: 8px; object-fit: cover; }
+.menu .info { flex: 1; }
+
+/* Name, dotted line and price on one line */
+.nameline { display: flex; align-items: baseline; gap: 6px; }
+.nameline h3 { font-size: 1.25rem; }
+.dots { flex: 1; border-bottom: 2px dotted var(--muted); }
+.price { color: var(--main); font-family: Impact, sans-serif; font-size: 1.3rem; white-space: nowrap; }
+.time { display: inline-block; background: #2c2c2c; border-radius: 10px; padding: 0 10px; font-size: .85rem; }
+.tap { display: block; color: var(--main); font-size: .85rem; font-weight: bold; }
+
+/* ===== 11. CONTACT PAGE ===== */
+/* Form on the left, "Find us" on the right (flexbox) */
+.two { display: flex; flex-wrap: wrap; gap: 24px; }
+.two > * { flex: 1 1 300px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.find p { margin: 8px 0; }
+
+/* Form labels and boxes */
+label { display: block; font-weight: bold; margin-top: 12px; }
+input, textarea { width: 100%; padding: 10px; margin-top: 4px; border: 2px solid #555555; border-radius: 6px; font-size: 1rem; background: #f3ede2; color: #111111; }
+
+/* Message after pressing Send: red for errors, green for success. Hidden when empty */
+#formMsg { margin-top: 12px; padding: 10px; border-radius: 6px; font-weight: bold; }
+#formMsg.bad { background: #7d0a1c; }
+#formMsg.good { background: #1e7a3c; }
+#formMsg:empty { display: none; }
+
+/* ===== 12. FOOTER (same on every page) ===== */
+footer { background: #0c0c0c; margin-top: 30px; }
+.fgrid { display: flex; flex-wrap: wrap; gap: 24px; padding: 26px 18px; }
+.fgrid > div { flex: 1 1 200px; }
+footer h3 { color: var(--main); font-size: 1.1rem; }
+
 /* Last line: website by PK Tech */
-.credit{text-align:center;color:var(--muted);padding:14px 18px 22px;border-top:1px solid var(--line);font-size:.9rem}
-/* People who turn off animation in their phone get no moving stripe */
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.credit { text-align: center; color: var(--muted); padding: 14px 18px 20px; border-top: 1px solid var(--line); font-size: .9rem; }
