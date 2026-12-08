@@ -1,7 +1,7 @@
 /* Mat Man Saloon - ONE simple stylesheet shared by every page. */
-/*  some styles from youtube videos. */
 
 /* ===== 1. COLOURS AND PICTURES: change these first ===== */
+
 :root {
   --bg: #111111;      /* page background */
   --card: #141313;    /* boxes and rows */

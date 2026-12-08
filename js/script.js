@@ -2,6 +2,8 @@
 // youtube knownlege.
 // Job: checks the form, then opens WhatsApp with the customer's message written.
 
+var WHATSAPP = "256708434666";
+
 function setupContactForm() {
   var f = document.getElementById("contactForm");
   if (f === null) {                                      // this page has no form
