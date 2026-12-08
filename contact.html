@@ -61,6 +61,172 @@
 
 <!-- FOOTER: same on every page -->
 <footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit a phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mat Man Saloon, Prestige Hostel: haircuts for men and children with 15 years of experience.">
+
+  <title>Contact | Mat Man Saloon</title>
+
+  <!-- ONE stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ONE script -->
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<header>
+  <div class="bar">
+
+    <!-- LOGO -->
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Mat Man Saloon logo: scissors">
+      <span>Mat Man Saloon</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men Haircut</a></li>
+        <li><a href="children.html">Children Haircut</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn" href="contact.html">Book</a>
+
+  </div>
+</header>
+
+<main>
+
+<!-- PAGE TITLE BANNER -->
+<section class="page-hero contact">
+  <div class="wrap">
+    <h1>Book an appointment</h1>
+    <p class="sub">
+      Fill in the form and your message is sent to our WhatsApp.
+    </p>
+  </div>
+</section>
+
+<div class="pole"></div>
+
+<section>
+  <div class="wrap">
+    <div class="two">
+
+      <!-- CONTACT FORM -->
+      <form class="panel" id="contactForm" novalidate>
+
+        <label for="cname">Customer name</label>
+        <input id="cname" name="cname" autocomplete="name">
+
+        <label for="phone">WhatsApp number</label>
+        <input id="phone" name="phone" type="tel"
+               autocomplete="tel" placeholder="0708 000 000">
+
+        <label for="note">Your message (Date, time, type of hair)</label>
+        <textarea id="note" name="note" rows="5"
+          placeholder="Example: Tomorrow, 10:00 am, Skin Fade"></textarea>
+
+        <p>
+          <button class="btn" type="submit">Send</button>
+        </p>
+
+        <!-- ADDED: Displays errors and WhatsApp status -->
+        <p id="formMsg" class="status" aria-live="polite"></p>
+
+      </form>
+
+      <!-- FIND US -->
+      <aside class="panel find">
+
+        <h2>Find us</h2>
+
+        <p>
+          <b>WhatsApp / Phone:</b><br>
+          <a data-whatsapp href="https://wa.me/256708434666" data-phone>
+            +256 708 434666
+          </a>
+        </p>
+
+        <p>
+          <a class="btn gold" data-whatsapp
+             href="https://wa.me/256708434666">
+            Chat on WhatsApp
+          </a>
+        </p>
+
+        <p>
+          <b>Location:</b><br>
+          Prestige Hostel
+        </p>
+
+        <p>
+          <b>Open days:</b><br>
+          <span data-hours>Every day: 8:30 am to 11:30 pm</span>
+        </p>
+
+        <p class="status" data-status></p>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="pole"></div>
+
+  <div class="wrap fgrid">
+
+    <div>
+      <h3>Mat Man Saloon</h3>
+      <p>2026 Mat Man Saloon</p>
+    </div>
+
+    <div>
+      <h3>Location</h3>
+      <p>Prestige Hostel</p>
+    </div>
+
+    <div>
+      <h3>WhatsApp</h3>
+      <p>
+        <a data-whatsapp href="https://wa.me/256708434666" data-phone>
+          +256 708 434666
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h3>Open days</h3>
+      <p data-hours>Every day: 8:30 am to 11:30 pm</p>
+    </div>
+
+  </div>
+
+  <p class="credit">
+    Website by PK Tech, Kato Peter. Reg. No. 2026-B291-22878
+  </p>
+
+</footer>
+
+</body>
+</html>
+
   <div class="pole"></div>
   <div class="wrap fgrid">
     <div><h3>Mat Man Saloon</h3><p> 2026 Mat Man Saloon</p></div>
